@@ -1,7 +1,7 @@
 # Actions bundle 当前版本（Worker 仓 pin 此 tag）
 # 完整变更见 docs/actions-releases.md；权威来源为 git tag
-current: actions/v0.5.4
-sha: "3b77b6f7fc2473a893e6e0555f6f7a61f39d3f0d"
-released_at: "2026-11-19"
+current: actions/v0.5.5
+sha: "73ae012ab135401504e3f46280b4cae7dd6e5db0"
+released_at: "2026-11-30"
 notes: |
   Auto-released on push to master (actions paths changed).
