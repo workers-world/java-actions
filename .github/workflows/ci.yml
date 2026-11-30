@@ -38,6 +38,7 @@ jobs:
           fetch-depth: 0
       - env:
           BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: node .github/scripts/check-release-bump.mjs --base="$BASE_BRANCH" --tag-prefix=actions/v
       # 仓身份声明校验（契约源：framework_sdk_worker/meta/repo-meta）
       - name: Validate .ww-repo.json type
