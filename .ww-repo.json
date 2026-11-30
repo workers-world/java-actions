@@ -1,0 +1,7 @@
+{
+  "type": "action",
+  "npm": "@workers-world/java-actions",
+  "deps": [
+    "worker-actions"
+  ]
+}
