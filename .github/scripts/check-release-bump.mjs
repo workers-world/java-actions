@@ -24,9 +24,23 @@ const injected = args
   .filter((a) => a.startsWith("--changed-file="))
   .map((a) => a.split("=").slice(1).join("="));
 
+const SKIP_ACTIONS_RELEASE = "[skip actions-release]";
+
 if (!base) {
   console.error("::error::缺少 --base=<PR base 分支>");
   process.exit(1);
+}
+
+function shouldSkipReleaseBump() {
+  const prTitle = process.env.PR_TITLE || "";
+  if (prTitle.includes(SKIP_ACTIONS_RELEASE)) {
+    return "PR 标题";
+  }
+  const headSubject = git(["log", "-1", "--format=%s"], true);
+  if (headSubject.includes(SKIP_ACTIONS_RELEASE)) {
+    return "HEAD commit subject";
+  }
+  return "";
 }
 
 const NON_PRODUCT = /(^|\/)(docs\/|[^/]*\.md$|LICENSE$|\.gitignore$|\.gitattributes$|qodana\.yaml$)/;
@@ -50,6 +64,14 @@ const product = changed.filter((f) => !NON_PRODUCT.test(f));
 
 if (product.length === 0) {
   console.log(`ok: 无产品文件变更（${changed.length} 个文件均为 docs/配置），跳过 bump 检查`);
+  process.exit(0);
+}
+
+const skipReason = shouldSkipReleaseBump();
+if (skipReason) {
+  console.log(
+    `ok: ${skipReason} 含 \`${SKIP_ACTIONS_RELEASE}\`（manifest 回填 / 非新发版），跳过 bump 检查（${product.length} 个产品文件）`,
+  );
   process.exit(0);
 }
 
