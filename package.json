@@ -3,5 +3,9 @@
   "version": "0.5.5",
   "private": true,
   "description": "workers-world Java / Maven GitHub Actions bundle (root lockfile for npm ci / box tests)",
+  "scripts": {
+    "check": "npm test",
+    "test": "node --test .github/scripts/check-release-bump.test.mjs"
+  },
   "license": "MIT"
 }

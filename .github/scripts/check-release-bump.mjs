@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * 发版闸：PR 触及产品文件时，package.json version 须大于最新已发 tag（bump 了才发）。
+ * 发版闸：仅 destin→master 的 Release PR（base=master）触及产品文件时，
+ * package.json version 须大于最新已发 tag（bump 了才发）。
+ * 开向 destin（dev_*）的功能 PR / Dependabot 第三方 pin 不要求 bump。
  * 非产品文件（*.md、docs/**、LICENSE、.gitignore、qodana 配置等）不计。
- * 对齐版本权威语义：版本 = package.json version，见 docs/ci-and-release.md / README「发版」。
- * 用法：node check-release-bump.mjs --base=master --tag-prefix=v
+ * 对齐版本权威语义：版本 = package.json version，见 docs/actions-releases.md / README「发版」。
+ * 用法：node check-release-bump.mjs --base=master --tag-prefix=actions/v
  *   --changed-file=<path>（可多次；供测试注入，缺省用 git diff）
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const argOf = (name, fallback) => {
@@ -29,6 +30,14 @@ const SKIP_ACTIONS_RELEASE = "[skip actions-release]";
 if (!base) {
   console.error("::error::缺少 --base=<PR base 分支>");
   process.exit(1);
+}
+
+// 只在 destin→master Release PR 上强制 bump；destin（dev_*）功能/Dependabot PR 跳过
+if (base !== "master") {
+  console.log(
+    `ok: PR base 为 ${base}（非 master Release），跳过 bump 检查（destin 功能 PR / Dependabot 不要求 bump）`,
+  );
+  process.exit(0);
 }
 
 function shouldSkipReleaseBump() {

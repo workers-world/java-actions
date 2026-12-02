@@ -25,7 +25,8 @@ jobs:
     with:
       runner: ubuntu-latest
 
-  # 发版闸：PR 触及产品文件须 bump package.json version（版本权威，bump 了才发）
+  # 发版闸：仅 destin→master Release PR（base=master）触及产品文件须 bump package.json；
+  # destin（dev_*）功能 PR / Dependabot 第三方 pin 由脚本跳过 bump（仍校验 .ww-repo.json）
   release-gate:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -34,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # 需 diff PR base 与全量 tag
+          # 需 diff PR base 与全量 tag（master Release）；destin base 时脚本提前退出
           fetch-depth: 0
       - env:
           BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
