@@ -1,0 +1,1 @@
+{"fetchedAt":1796217316125,"stamp":"1796217315907","base":"origin/dev_00_01_00","branches":[{"ref":"origin/dependabot/github_actions/non-major-d9b3aef383","author":"Dependabotbot","at":1796135207000,"files":[".github/workflows/java-maven-verify.yml",".github/workflows/release-actions-bundle.yml"],"learnings":[]}],"closed":{}}
