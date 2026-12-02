@@ -1,6 +1,6 @@
 # Java 业务仓 Release PR CI 模板（复制为 .github/workflows/ci.yml）
 # verify → workers-world/java-actions；其余 job → workers-world/worker-actions
-# pin: actions/v0.5.0（禁止 @master）
+# pin: actions/v0.5.5（禁止 @master）
 name: CI
 
 on:
@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: workers-world/java-actions/.github/workflows/java-maven-verify.yml@actions/v0.5.4
+    uses: workers-world/java-actions/.github/workflows/java-maven-verify.yml@actions/v0.5.5
     secrets: inherit
     with:
       github_packages_repos: framework-sdk:github-framework-sdk,framework-sdk-llm:github-framework-sdk-llm,db-init-flyway-spring-boot-starter:github-db-init-flyway
