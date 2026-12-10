@@ -4,7 +4,7 @@ name: Java Maven verify
 #
 # Caller 典型用法：
 #   permissions: { contents: read, packages: read }
-#   uses: workers-world/java-actions/.github/workflows/java-maven-verify.yml@actions/v0.5.4
+#   uses: workers-world/java-actions/.github/workflows/java-maven-verify.yml@actions/v0.5.5
 #   secrets: inherit
 #   with:
 #     github_packages_repos: framework-sdk,framework-sdk-llm,db-init-flyway-spring-boot-starter
@@ -106,7 +106,7 @@ jobs:
           cache: maven
 
       - name: Ensure Maven CLI
-        uses: workers-world/java-actions/.github/actions/ensure-maven@actions/v0.5.4
+        uses: workers-world/java-actions/.github/actions/ensure-maven@actions/v0.5.5
 
       - name: Guard Packages credentials (fail-fast)
         # GITHUB_TOKEN 拉不了跨仓 Maven Packages；缺 PAT 时显式报错，而非让 Maven 一路 401
@@ -128,7 +128,7 @@ jobs:
       - name: Configure Maven GitHub Packages auth
         if: ${{ inputs.github_packages_repos != '' }}
         # Pin 与 bundle 同版本 tag
-        uses: workers-world/java-actions/.github/actions/java/configure-maven-github-packages@actions/v0.5.4
+        uses: workers-world/java-actions/.github/actions/java/configure-maven-github-packages@actions/v0.5.5
         with:
           owner: ${{ inputs.github_packages_owner }}
           package_repos: ${{ inputs.github_packages_repos }}
@@ -261,7 +261,7 @@ jobs:
       - name: Generate SBOM
         if: ${{ inputs.upload_release_artifacts && success() }}
         # Pin full commit（tag v0.24.0；升级时以 git ls-remote + anchore/sbom-action release notes 核验后同步本注释）
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           # path=待扫描目标（jar），file=SBOM 输出文件名；output-file 非有效输入会被忽略
           path: ${{ steps.jar.outputs.path }}
