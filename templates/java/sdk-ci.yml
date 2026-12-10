@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   ci:
-    uses: workers-world/java-actions/.github/workflows/java-maven-sdk-ci.yml@actions/v0.5.5
+    uses: workers-world/java-actions/.github/workflows/java-maven-sdk-ci.yml@actions/v0.5.6
     secrets:
       GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
       GHA_TOKEN: ${{ secrets.GHA_TOKEN }}
