@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * check-release-bump.mjs 夹具：
- * - destin 基线 + 只改第三方 workflow pin → 跳过 bump（exit 0）
+ * - 开发轨基线 + 只改第三方 workflow pin → 跳过 bump（exit 0）
  * - master 基线 + 改产品文件且 version 未升高 → 失败（exit 1）
  */
 import { spawnSync } from "node:child_process";
@@ -25,7 +25,7 @@ function run({ base, changedFiles = [], env = {} }) {
   });
 }
 
-test("destin 基线 + 只改第三方 workflow pin → 跳过 bump", () => {
+test("开发轨基线 + 只改第三方 workflow pin → 跳过 bump", () => {
   const r = run({
     base: "dev_00_01_00",
     changedFiles: [".github/workflows/ci.yml"],
